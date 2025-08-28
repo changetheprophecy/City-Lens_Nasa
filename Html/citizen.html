@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CityLens | Citizen Mode</title>
+
+    <!-- Tailwind / DaisyUI -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0a2a6b;
+        color: #fff;
+      }
+      .logo-font {
+        font-family: "Orbitron", sans-serif;
+        letter-spacing: 2px;
+      }
+      .title-font {
+        font-family: "Orbitron", sans-serif;
+      }
+      .fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="bg-[#0B3D91] shadow-md sticky top-0 z-50">
+      <div
+        class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4"
+      >
+        <h1 class="text-3xl font-extrabold tracking-wider text-white logo-font">
+          City<span class="text-red-500">L</span>ens
+        </h1>
+        <nav>
+          <ul class="flex gap-6 font-medium text-white">
+            <li>
+              <a
+                href="dashboard.html"
+                class="hover:text-red-400 transition-colors"
+                >Dashboard</a
+              >
+            </li>
+            <li>
+              <a href="map.html" class="hover:text-red-400 transition-colors"
+                >Map View</a
+              >
+            </li>
+            <li>
+              <a
+                href="analytics.html"
+                class="hover:text-red-400 transition-colors"
+                >Analytics</a
+              >
+            </li>
+            <li>
+              <a
+                href="reports.html"
+                class="hover:text-red-400 transition-colors"
+                >Reports</a
+              >
+            </li>
+            <li>
+              <a
+                href="citizen.html"
+                class="hover:text-green-400 font-semibold transition-colors"
+                >Citizen Mode</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Citizen Reporting Section -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+      <h1 class="text-4xl font-bold mb-8 title-font text-green-400 fade-in-up">
+        Citizen Reporting Portal
+      </h1>
+
+      <p class="mb-6 text-gray-300">
+        Report issues like air pollution, waterlogging, waste management or
+        green space concerns in your area. Your data helps city planners make
+        informed decisions.
+      </p>
+
+      <form
+        id="citizenForm"
+        class="space-y-6 bg-[#0D1B2A]/80 p-8 rounded-2xl shadow-xl fade-in-up"
+      >
+        <div>
+          <label class="block mb-1 font-semibold text-gray-200"
+            >Issue Type</label
+          >
+          <select
+            id="issueType"
+            class="select select-bordered w-full bg-slate-800 border-slate-700 text-white"
+          >
+            <option value="air">Air Quality</option>
+            <option value="water">Waterlogging / Flooding</option>
+            <option value="waste">Waste / Garbage</option>
+            <option value="green">Green Space / Trees</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block mb-1 font-semibold text-gray-200"
+            >Location (Area / Address)</label
+          >
+          <input
+            type="text"
+            id="location"
+            placeholder="Dhaka, Bangladesh"
+            class="input input-bordered w-full bg-slate-800 border-slate-700 text-white"
+          />
+        </div>
+
+        <div>
+          <label class="block mb-1 font-semibold text-gray-200"
+            >Description</label
+          >
+          <textarea
+            id="description"
+            rows="4"
+            placeholder="Describe the issue in detail..."
+            class="textarea textarea-bordered w-full bg-slate-800 border-slate-700 text-white"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block mb-1 font-semibold text-gray-200"
+            >Upload Photo (optional)</label
+          >
+          <input
+            type="file"
+            id="photo"
+            class="file-input file-input-bordered w-full bg-slate-800 border-slate-700 text-white"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-full bg-green-500 border-green-500 hover:bg-green-600"
+        >
+          Submit Report
+        </button>
+      </form>
+
+      <div
+        id="thankYou"
+        class="hidden mt-6 p-4 bg-green-600 rounded-lg text-white font-semibold fade-in-up"
+      >
+        Thank you! Your report has been submitted successfully.
+      </div>
+    </main>
+
+    <script>
+      document
+        .getElementById("citizenForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          //send data to a backend or Firebase
+          const issue = document.getElementById("issueType").value;
+          const location = document.getElementById("location").value;
+          const desc = document.getElementById("description").value;
+          console.log({ issue, location, desc });
+          // Show thank you message
+          this.reset();
+          document.getElementById("thankYou").classList.remove("hidden");
+        });
+    </script>
+  </body>
+</html>
